@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Su Khu Ma - Wallet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a73e8; --secondary: #4285f4; --bg: #f0f2f5; --white: #ffffff; --text-gray: #65676b; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Pyidaungsu', sans-serif; margin: 0; background-color: var(--bg); display: flex; flex-direction: column; height: 100vh; }
+        
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 25px 20px; text-align: left; font-size: 20px; font-weight: bold; }
+        
+        .balance-card { background: var(--white); margin: -15px 15px 15px 15px; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 5; }
+        .balance-amount { font-size: 32px; font-weight: bold; margin: 8px 0; color: #000; }
+        
+        .content { flex: 1; padding: 10px 15px; overflow-y: auto; display: none; }
+        .active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { background: var(--white); padding: 18px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+        
+        /* Payment Box Styles */
+        .pay-box { border: 1.5px solid #e8f0fe; border-radius: 10px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .pay-info { flex: 1; }
+        .pay-name { font-weight: bold; color: var(--primary); font-size: 16px; }
+        .pay-num { font-size: 18px; font-weight: bold; margin-top: 5px; letter-spacing: 0.5px; }
+        .copy-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+
+        /* Menu row */
+        .menu-row { display: flex; align-items: center; padding: 15px; background: var(--white); border-radius: 12px; margin-bottom: 10px; cursor: pointer; }
+        .icon-box { width: 45px; height: 45px; background: #e7f3ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 22px; }
+
+        /* Form elements */
+        label { display: block; margin-top: 12px; font-weight: bold; color: var(--text-gray); font-size: 14px; }
+        input, select { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; outline: none; }
+        .btn-main { background-color: var(--primary); color: white; border: none; width: 100%; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: bold; margin-top: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        
+        /* Nav */
+        nav { background: var(--white); display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; }
+        .nav-item { text-align: center; color: var(--text-gray); font-size: 12px; flex: 1; cursor: pointer; }
+        .nav-item.active-nav { color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header id="app-title">မင်္ဂလာပါ</header>
+
+    <div id="balance-area" class="balance-card">
+        <div style="color: var(--text-gray); font-size: 14px;">ပိုက်ဆံအမောင့်</div>
+        <div class="balance-amount">0.00 ကျပ်</div>
+    </div>
+
+    <div id="home" class="content active">
+        <div class="menu-row" onclick="changeTab('deposit', 'ငွေသွင်း')">
+            <div class="icon-box">📥</div>
+            <div><strong>ငွေသွင်း</strong><br><small style="color:gray;">ပိုက်ဆံအိတ်ထဲ ငွေထည့်ရန်</small></div>
+        </div>
+        <div class="menu-row" onclick="changeTab('withdraw', 'ငွေထုတ်')">
+            <div class="icon-box">📤</div>
+            <div><strong>ငွေထုတ်</strong><br><small style="color:gray;">ပိုက်ဆံထုတ်ယူရန်</small></div>
+        </div>
+        <div class="menu-row" onclick="changeTab('exchange', 'Money Exchange')">
+            <div class="icon-box">🔄</div>
+            <div><strong>Money Exchange</strong><br><small style="color:gray;">ငွေလဲလှယ်ရန်</small></div>
+        </div>
+    </div>
+
+    <div id="deposit" class="content">
+        <div class="card">
+            <h3 style="margin-top:0; color:#333;">ငွေသွင်းရန် အကောင့်များ</h3>
+            
+            <div class="pay-box">
+                <div class="pay-info">
+                    <div class="pay-name">Wave - (Su Khu Ma)</div>
+                    <div class="pay-num" id="wave-num">09783600744</div>
+                </div>
+                <button class="copy-btn" onclick="copyNum('09783600744')">copie</button>
+            </div>
+
+            <div class="pay-box">
+                <div class="pay-info">
+                    <div class="pay-name">Kpay - (Min Khant Hein)</div>
+                    <div class="pay-num" id="kpay-num">09972089344</div>
+                </div>
+                <button class="copy-btn" onclick="copyNum('09972089344')">copie</button>
+            </div>
+
+            <label style="margin-top:20px;">ပြေစာရွေးရန်</label>
+            <input type="file" id="d-file" style="display:none;" accept="image/*">
+            <button class="btn-main" style="background:#f0f2f5; color:#333; border:1px dashed #adb5bd;" onclick="document.getElementById('d-file').click()">🖼️ gallery သို့</button>
+            
+            <button class="btn-main" onclick="validateAction('deposit')">တင်သွင်းမည်</button>
+        </div>
+    </div>
+
+    <div id="withdraw" class="content">
+        <div class="card">
+            <label>ထုတ်မည့် Payment Name</label>
+            <input type="text" id="w-name" placeholder="ဥပမာ - Mg Mg">
+            <label>ထုတ်မည့်ငွေ ပမာဏ</label>
+            <input type="number" id="w-amount" placeholder="0">
+            <label>Select Payment</label>
+            <select id="w-method">
+                <option value="">Kpay (&) wave</option>
+                <option value="kpay">Kpay</option>
+                <option value="wave">Wave</option>
+            </select>
+            <button class="btn-main" onclick="validateAction('withdraw')">Save Withdrawl</button>
+            <button class="btn-main" style="background:#6c757d;" onclick="changeTab('home', 'မင်္ဂလာပါ')">မလုပ်တော့ပါ</button>
+        </div>
+    </div>
+
+    <div id="exchange" class="content">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><strong>30,000 ကျပ်</strong><br><small style="color:green;">280,000 ရရှိမည်</small></div>
+            <button class="btn-main" style="width:auto; margin:0; padding:10px 20px;" onclick="changeTab('deposit', 'ငွေသွင်း')">လဲလှယ်မည်</button>
+        </div>
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><strong>50,000 ကျပ်</strong><br><small style="color:green;">400,000 ရရှိမည်</small></div>
+            <button class="btn-main" style="width:auto; margin:0; padding:10px 20px;" onclick="changeTab('deposit', 'ငွေသွင်း')">လဲလှယ်မည်</button>
+        </div>
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><strong>100,000 ကျပ်</strong><br><small style="color:green;">800,000 ရရှိမည်</small></div>
+            <button class="btn-main" style="width:auto; margin:0; padding:10px 20px;" onclick="changeTab('deposit', 'ငွေသွင်း')">လဲလှယ်မည်</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-item active-nav" onclick="changeTab('home', 'မင်္ဂလာပါ')">🏠<br>ပင်မ</div>
+        <div class="nav-item" onclick="changeTab('deposit', 'ငွေသွင်း')">📥<br>သွင်း</div>
+        <div class="nav-item" onclick="changeTab('withdraw', 'ငွေထုတ်')">📤<br>ထုတ်</div>
+        <div class="nav-item" onclick="changeTab('exchange', 'လဲလှယ်')">🔄<br>လဲလှယ်</div>
+    </nav>
+
+    <script>
+        function changeTab(tabId, title) {
+            document.querySelectorAll('.content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('app-title').innerText = title;
+            document.getElementById('balance-area').style.display = (tabId === 'home') ? 'block' : 'none';
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active-nav'));
+            if(event) event.currentTarget.classList.add('active-nav');
+        }
+
+        function copyNum(num) {
+            navigator.clipboard.writeText(num);
+            alert("Copy ကူးယူပြီးပါပြီ- " + num);
+        }
+
+        function validateAction(type) {
+            if(type === 'deposit') {
+                if(!document.getElementById('d-file').files[0]) return alert("ပြေစာပုံရွေးချယ်ပေးပါ");
+            } else {
+                if(!document.getElementById('w-name').value || !document.getElementById('w-amount').value) return alert("အချက်အလက်ပြည့်စုံစွာဖြည့်ပါ");
+            }
+            alert("Order တင်သွင်းမှု အောင်မြင်ပါသည်");
+            changeTab('home', 'မင်္ဂလာပါ');
+        }
+    </script>
+</body>
+</html>
